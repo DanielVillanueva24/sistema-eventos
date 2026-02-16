@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Crear Evento</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        body { margin: 0; font-family: Arial; display: flex; }
+        .sidebar {
+            width: 220px;
+            background: #2c3e50;
+            color: white;
+            height: 100vh;
+            padding: 20px;
+        }
+        .sidebar a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            margin: 10px 0;
+            padding: 8px;
+            background: #34495e;
+            border-radius: 5px;
+        }
+        .sidebar a:hover { background: #1abc9c; }
+        .content { flex: 1; padding: 20px; }
+        input, textarea { width: 100%; padding: 8px; margin: 10px 0; }
+        button { padding: 10px; }
+        @media (max-width: 768px) {
+            body { flex-direction: column; }
+            .sidebar { width: 100%; height: auto; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>Menú</h2>
+    <a href="/">Ver Eventos</a>
+    <a href="/crear_evento">Crear Evento</a>
+</div>
+
+<div class="content">
+    <h1>Crear Nuevo Evento</h1>
+
+    <form method="POST">
+        <input type="text" name="nombre" placeholder="Nombre del evento" required>
+        <textarea name="descripcion" placeholder="Descripción" required></textarea>
+
+        <label>Fecha:</label>
+        <input type="date" name="fecha" required>
+
+        <label>Hora:</label>
+        <input type="time" name="hora" required>
+
+        <button type="submit">Crear Evento</button>
+    </form>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Eventos</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            display: flex;
+        }
+
+        .sidebar {
+            width: 220px;
+            background: #2c3e50;
+            color: white;
+            height: 100vh;
+            padding: 20px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            margin: 10px 0;
+            padding: 8px;
+            background: #34495e;
+            border-radius: 5px;
+        }
+
+        .sidebar a:hover {
+            background: #1abc9c;
+        }
+
+        .content {
+            flex: 1;
+            padding: 20px;
+        }
+
+        .evento {
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+        }
+
+        button {
+            padding: 5px 10px;
+            margin-top: 5px;
+        }
+
+        input {
+            padding: 5px;
+            margin-top: 5px;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                height: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>Menú</h2>
+    <a href="/">Ver Eventos</a>
+    <a href="/crear_evento">Crear Evento</a>
+</div>
+
+<div class="content">
+    <h1>Eventos Disponibles</h1>
+
+    {% if eventos %}
+        {% for evento in eventos %}
+            <div class="evento">
+                <h3>{{ evento.nombre }}</h3>
+                <p>{{ evento.descripcion }}</p>
+                <p><strong>Fecha:</strong> {{ evento.fecha.strftime('%d/%m/%Y') }}</p>
+<p><strong>Hora:</strong> {{ evento.hora.strftime('%H:%M') }}</p>
+
+                <h4>Registrarse:</h4>
+                <form action="/registrar/{{ evento.id }}" method="POST">
+                    <input type="text" name="nombre_alumno" placeholder="Nombre del alumno" required>
+                    <button type="submit">Registrar</button>
+                </form>
+
+                <h4>Alumnos registrados:</h4>
+                {% if evento.registros %}
+                    <ul>
+                        {% for registro in evento.registros %}
+                            <li>{{ registro.nombre_alumno }}</li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <p>No hay registros aún.</p>
+                {% endif %}
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>Aún no hay eventos creados.</p>
+    {% endif %}
+</div>
+
+</body>
+</html>
